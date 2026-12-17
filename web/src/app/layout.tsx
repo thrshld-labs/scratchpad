@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description: "Conditional-pledge events for creators and venues.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
