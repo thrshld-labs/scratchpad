@@ -42,3 +42,4 @@ next-env.d.ts
 
 # ladle build output
 .ladle/build
+!.env.example
