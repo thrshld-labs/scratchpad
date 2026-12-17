@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-status-pending: var(--status-pending);
+  --color-status-pending-foreground: var(--status-pending-foreground);
+  --color-status-confirmed: var(--status-confirmed);
+  --color-status-confirmed-foreground: var(--status-confirmed-foreground);
+  --color-status-cancelled: var(--status-cancelled);
+  --color-status-cancelled-foreground: var(--status-cancelled-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --ink: #171512;
+  --panel: #211e19;
+  --parchment: #efe7d8;
+  --brass: #e3a24c;
+  --teal: #6e9b8b;
+  --clay: #a6453a;
+
+  --background: var(--parchment);
+  --foreground: var(--ink);
+  --card: #f6f0e4;
+  --card-foreground: var(--ink);
+  --popover: #f6f0e4;
+  --popover-foreground: var(--ink);
+  --primary: var(--brass);
+  --primary-foreground: var(--ink);
+  --secondary: #e5dbc8;
+  --secondary-foreground: var(--ink);
+  --muted: #e5dbc8;
+  --muted-foreground: #6b6459;
+  --accent: var(--teal);
+  --accent-foreground: var(--ink);
+  --destructive: var(--clay);
+  --border: #d8cdb8;
+  --input: #d8cdb8;
+  --ring: var(--brass);
+  --chart-1: var(--brass);
+  --chart-2: var(--teal);
+  --chart-3: var(--ink);
+  --chart-4: #6b6459;
+  --chart-5: var(--clay);
+  --radius: 0.375rem;
+  --sidebar: #f6f0e4;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brass);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: #e5dbc8;
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: #d8cdb8;
+  --sidebar-ring: var(--brass);
+
+  --status-pending: var(--brass);
+  --status-pending-foreground: var(--ink);
+  --status-confirmed: var(--teal);
+  --status-confirmed-foreground: var(--ink);
+  --status-cancelled: var(--clay);
+  --status-cancelled-foreground: #f6f0e4;
+}
+
+.dark {
+  --background: var(--panel);
+  --foreground: var(--parchment);
+  --card: #2a2620;
+  --card-foreground: var(--parchment);
+  --popover: #2a2620;
+  --popover-foreground: var(--parchment);
+  --primary: var(--brass);
+  --primary-foreground: var(--ink);
+  --secondary: #332e26;
+  --secondary-foreground: var(--parchment);
+  --muted: #332e26;
+  --muted-foreground: #a89f8f;
+  --accent: var(--teal);
+  --accent-foreground: var(--parchment);
+  --destructive: var(--clay);
+  --border: #3a342b;
+  --input: #3a342b;
+  --ring: var(--brass);
+  --sidebar: #2a2620;
+  --sidebar-foreground: var(--parchment);
+  --sidebar-primary: var(--brass);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: #332e26;
+  --sidebar-accent-foreground: var(--parchment);
+  --sidebar-border: #3a342b;
+  --sidebar-ring: var(--brass);
+
+  --status-pending: var(--brass);
+  --status-pending-foreground: var(--ink);
+  --status-confirmed: var(--teal);
+  --status-confirmed-foreground: var(--ink);
+  --status-cancelled: var(--clay);
+  --status-cancelled-foreground: #f6f0e4;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+}
