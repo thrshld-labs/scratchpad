@@ -1,8 +1,9 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { Provider } from "../../.ladle/components";
 
 const storyModules = import.meta.glob<Record<string, unknown>>(
-  "../**/*.stories.tsx",
+  "../**/*.stories.{ts,tsx}",
   { eager: true }
 );
 
@@ -21,7 +22,11 @@ describe("ladle stories", () => {
   it.each(storyEntries)("renders $modulePath → $name", ({ story }) => {
     expect(() => {
       const Story = story as React.ComponentType;
-      render(<Story />);
+      render(
+        <Provider>
+          <Story />
+        </Provider>
+      );
     }).not.toThrow();
   });
 });

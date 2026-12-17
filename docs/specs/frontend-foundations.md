@@ -42,7 +42,7 @@ A fixture-backed Next.js application in the `scratchpad` repo (`web/`), gated by
 - **Env**: no environment variables required; `.env.example` holds commented placeholders only; `.env.local` ignored.
 - **CI**: one GitHub Actions workflow, five parallel jobs (lint, typecheck, test, ladle-render, build), pnpm store caching, per-PR concurrency cancellation, path filter `web/**`.
 - **Deploy**: Vercel GitHub integration; Root Directory `web`; personal scope `seanalexanderharris-6358`; preview per PR, production from `main`; `vercel.json` committed for framework pinning.
-- **Governance**: conventional commit messages, no commitlint hook; branch protection configured manually in GitHub UI (required checks: lint, typecheck, test, build; squash merges; no direct pushes).
+- **Governance**: conventional commit messages, no commitlint hook; branch protection configured manually in GitHub UI (required checks: lint, typecheck, test, ladle-render, build; squash merges; no direct pushes).
 - **Documentation**: ADR 0001 frontend-first with fixtures; ADR 0002 CI gates in Actions, deploy on Vercel; ADR 0003 design pack tokens carried into shadcn semantics; `web/README.md` for run/scripts/deploy; root README for repo purpose.
 
 ## Testing Decisions

@@ -24,4 +24,15 @@ describe("ThresholdMeter", () => {
     render(<ThresholdMeter pledged={80} threshold={80} />);
     expect(screen.getByText("Threshold met")).toBeInTheDocument();
   });
+
+  it("shows overshoot rather than trimming pledges to the threshold", () => {
+    render(<ThresholdMeter pledged={100} threshold={80} />);
+    expect(screen.getByText("100 of 80 pledged")).toBeInTheDocument();
+    expect(screen.getByText("Threshold met")).toBeInTheDocument();
+  });
+
+  it("copes with a zero threshold", () => {
+    render(<ThresholdMeter pledged={0} threshold={0} />);
+    expect(screen.getByText("0 of 0 pledged")).toBeInTheDocument();
+  });
 });

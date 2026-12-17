@@ -1,6 +1,5 @@
+import type { PledgeStatus } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
-
-export type PledgeStatus = "pending" | "confirmed" | "cancelled";
 
 const labels: Record<PledgeStatus, string> = {
   pending: "Pending",

@@ -5,6 +5,7 @@ export interface Event {
   title: string;
   venueName: string;
   startsAt: string;
+  pledgeDeadline: string;
   pledged: number;
   threshold: number;
   pricePerPledge: number;
@@ -33,4 +34,14 @@ export interface Member {
   id: string;
   email: string;
   role: MemberRole;
+}
+
+export type PledgeStatus = "pending" | "confirmed" | "cancelled";
+
+export interface Pledge {
+  id: string;
+  eventId: string;
+  backerName: string;
+  amount: number;
+  status: PledgeStatus;
 }

@@ -1,7 +1,12 @@
+import type { StoryDefault, Story } from "@ladle/react";
 import { StatusBadge } from "./status-badge";
 
-export const Pending = () => <StatusBadge status="pending" />;
+export default {
+  title: "Threshold/Status badge",
+} satisfies StoryDefault;
 
-export const Confirmed = () => <StatusBadge status="confirmed" />;
+export const Pending: Story = () => <StatusBadge status="pending" />;
 
-export const Cancelled = () => <StatusBadge status="cancelled" />;
+export const Confirmed: Story = () => <StatusBadge status="confirmed" />;
+
+export const Cancelled: Story = () => <StatusBadge status="cancelled" />;

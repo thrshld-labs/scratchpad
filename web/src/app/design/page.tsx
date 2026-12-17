@@ -1,7 +1,20 @@
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
 import { Doorway } from "@/components/threshold/doorway";
 import { StatusBadge } from "@/components/threshold/status-badge";
 import { ThresholdMeter } from "@/components/threshold/threshold-meter";
+import { getEvent } from "@/lib/api";
+import { devEventId } from "@/lib/fixtures/events";
 
 const swatches = [
   { name: "background", value: "var(--background)" },
@@ -15,7 +28,9 @@ const swatches = [
   { name: "status cancelled", value: "var(--status-cancelled)" },
 ];
 
-export default function DesignPage() {
+export default async function DesignPage() {
+  const event = await getEvent(devEventId);
+
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-12 px-6 py-16">
       <header className="flex flex-col gap-2">
@@ -59,12 +74,13 @@ export default function DesignPage() {
           <ThresholdMeter pledged={12} threshold={80} />
           <ThresholdMeter pledged={62} threshold={80} />
           <ThresholdMeter pledged={80} threshold={80} />
+          <ThresholdMeter pledged={100} threshold={80} />
         </div>
       </section>
 
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-medium">Doorway</h2>
-        <div className="grid max-w-md grid-cols-3 gap-4 text-foreground">
+        <div className="grid max-w-md grid-cols-3 gap-4">
           <Doorway fill={0} />
           <Doorway fill={0.5} />
           <Doorway fill={1} />
@@ -74,12 +90,46 @@ export default function DesignPage() {
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-medium">Buttons</h2>
         <div className="flex flex-wrap gap-3">
-          <Button>Pledge £18</Button>
+          <Button>Pledge {event ? `£${event.pricePerPledge}` : ""}</Button>
           <Button variant="secondary">Back</Button>
           <Button variant="outline">Copy link</Button>
           <Button variant="ghost">Details</Button>
+          <Button variant="destructive">Cancel</Button>
+          <Button variant="link">Learn more</Button>
           <Button disabled>Launch</Button>
         </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-xl font-medium">Fields</h2>
+        <div className="flex max-w-sm flex-col gap-2">
+          <Label htmlFor="design-threshold">Pledges needed</Label>
+          <Input id="design-threshold" defaultValue={event?.threshold ?? 80} />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-xl font-medium">Card</h2>
+        <Card className="max-w-sm">
+          <CardHeader>
+            <CardTitle>{event?.title ?? "Event"}</CardTitle>
+            <CardDescription>{event?.venueName ?? "Venue"}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {event ? `${event.pledged} of ${event.threshold} pledged` : null}
+          </CardContent>
+        </Card>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-xl font-medium">Badges &amp; divider</h2>
+        <div className="flex flex-wrap gap-2">
+          <Badge>Pilot</Badge>
+          <Badge variant="secondary">Draft</Badge>
+          <Badge variant="outline">Liverpool</Badge>
+          <Badge variant="destructive">Cancelled</Badge>
+        </div>
+        <Separator />
       </section>
     </main>
   );
